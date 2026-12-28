@@ -1446,4 +1446,25 @@ else{var was=document.body.classList.contains('co');document.body.classList.remo
 addEventListener('hashchange',route);route();
 addEventListener('scroll',function(){var d=document.documentElement;document.getElementById('pg').style.width=(document.body.classList.contains('co')?scrollY/(d.scrollHeight-innerHeight)*100:0)+'%'});
 </script>
+<script>
+(function () {
+  try {
+    if (location.search === "?me") localStorage.setItem("isOwner", "1");
+    if (localStorage.getItem("isOwner")) return;
+    if (sessionStorage.getItem("notified")) return;
+    sessionStorage.setItem("notified", "1");
+  } catch (e) {}
+  fetch("https://api.web3forms.com/submit", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify({
+      access_key: "24db02cd-dc74-48cd-b94e-7fb98fa7d938",
+      subject: "New visit to your portfolio",
+      message: "Time: " + new Date().toString() +
+               "\nCame from: " + (document.referrer || "direct") +
+               "\nDevice: " + navigator.userAgent
+    })
+  }).catch(function () {});
+})();
+</script>
 </body></html>
